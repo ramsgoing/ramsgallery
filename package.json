@@ -1,0 +1,1 @@
+{"name":"portfolio-site","version":"2.0.0","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=18"},"dependencies":{"express":"^4.21.0","firebase-admin":"^13.0.0"}}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dashboard Admin</title>
+<style>
+:root{--bg:#f4f5f7;--fg:#15171b;--mut:#666b75;--card:#fff;--acc:#3A4BFF;--line:#15171b22;--red:#c62828}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1114;--fg:#ecedef;--mut:#9aa0ab;--card:#1a1d22;--acc:#8a96ff;--line:#ffffff22;--red:#ef7b7b}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-top:4px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
+button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}button:disabled{opacity:.45;cursor:default}button.d{color:var(--red)}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar .sp{flex:1}
+.tabs button.on{background:var(--fg);color:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:24px 20px 80px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0 12px}
+.ph div{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--bg)}.ph img{width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;left:4px;right:4px;bottom:4px;display:flex;gap:4px}.ph button{padding:3px 8px;font-size:12px;flex:1}
+#lg{max-width:340px;margin:12vh auto;padding:0 20px}#st{font-size:13px;color:var(--mut)}.err{color:var(--red);margin-top:10px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<div id="lg" hidden><h2 style="margin-bottom:16px">Masuk admin</h2><form id="lf"><label>Password<input type="password" id="pw" autocomplete="current-password" autofocus></label><button class="p" style="width:100%">Masuk</button><p class="err" id="le"></p></form></div>
+<div id="app" hidden>
+<div class="top"><div class="bar tabs"><b>Dashboard</b><button data-t="album">Album</button><button data-t="profil">Profil &amp; Tentang</button><button data-t="exp">Pengalaman</button><span class="sp"></span><span id="st"></span><a href="/" target="_blank" style="color:var(--acc)">Lihat situs</a><button class="p" id="sv" disabled>Simpan</button><button id="lo">Keluar</button></div></div>
+<main id="mn"></main></div>
+<script>
+const $=i=>document.getElementById(i),H=(t,p,k)=>{const e=document.createElement(t);Object.assign(e,p||{});(k||[]).forEach(c=>e.append(c));return e};
+let C,tab='album',dirty=false;
+async function api(m,u,b){const f=b instanceof FormData;const r=await fetch(u,{method:m,headers:b&&!f?{'Content-Type':'application/json'}:{},body:b?(f?b:JSON.stringify(b)):undefined});
+if(r.status===401&&u!=='/api/login'){gate();throw new Error('Sesi habis, silakan masuk lagi')}
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error '+r.status);return j}
+const st=t=>$('st').textContent=t||'';
+function d(){dirty=true;$('sv').disabled=false;st('Belum disimpan')}
+function gate(){$('app').hidden=true;$('lg').hidden=false}
+function F(label,o,k,area){const i=H(area?'textarea':'input',{value:o[k]||'',rows:4});i.oninput=()=>{o[k]=i.value;d()};return H('label',{},[label,i])}
+function X(t,fn,cls){const b=H('button',{textContent:t,className:cls||''});b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='Yakin?';setTimeout(()=>{delete b.dataset.s;b.textContent=t},3000);return}fn()};return b}
+function mv(arr,i,j){if(j<0||j>=arr.length)return;arr.splice(j,0,arr.splice(i,1)[0]);d();show()}
+function ctl(arr,i){return H('div',{className:'row'},[Object.assign(H('button',{textContent:'Naik'}),{onclick:()=>mv(arr,i,i-1)}),Object.assign(H('button',{textContent:'Turun'}),{onclick:()=>mv(arr,i,i+1)}),X('Hapus',()=>{arr.splice(i,1);d();show()},'d')])}
+async function chk(a,o){o.textContent='Memeriksa...';try{const r=await api('GET','/api/admin/drive-check?folder='+encodeURIComponent(a.folder||''));o.textContent=r.count+' foto ditemukan di folder ini.'}catch(e){o.textContent=e.message}}
+const V={
+album(){const m=$('mn');m.append(Object.assign(H('button',{className:'p',textContent:'Tambah album',style:'margin-bottom:16px'}),{onclick:()=>{C.albums.unshift({id:'a'+Math.random().toString(36).slice(2,8),title:'Album baru',category:'',desc:'',folder:''});d();show()}}));
+if(!C.albums.length)m.append(H('p',{textContent:'Belum ada album. Klik Tambah album untuk mulai.'}));
+C.albums.forEach((a,i)=>{const o=H('span',{style:'font-size:13px;color:var(--mut)'}),b=H('button',{textContent:'Tes folder'});b.onclick=()=>chk(a,o);
+m.append(H('div',{className:'box'},[H('div',{className:'two'},[F('Judul',a,'title'),F('Kategori',a,'category')]),F('Deskripsi',a,'desc',1),F('Link folder Google Drive (tempel link atau ID folder)',a,'folder'),H('div',{className:'row'},[b,o]),ctl(C.albums,i)]))})},
+profil(){const s=C.site,m=$('mn');
+m.append(H('div',{className:'box'},[H('h3',{textContent:'Beranda',style:'margin-bottom:12px'}),H('div',{className:'two'},[F('Nama',s,'name'),F('Profesi',s,'role')]),F('Kota',s,'city'),F('Judul besar (Enter untuk baris baru)',s,'heroTitle',1),F('Kalimat pembuka',s,'heroSub',1)]),
+H('div',{className:'box'},[H('h3',{textContent:'Tentang saya',style:'margin-bottom:12px'}),F('Judul',s,'aboutTitle'),F('Cerita tentang kamu',s,'aboutBody',1),F('Link foto profil dari Google Drive (kosongkan jika tidak ada)',s,'aboutPhoto')]),
+H('div',{className:'box'},[H('h3',{textContent:'Kontak',style:'margin-bottom:12px'}),F('Email',s,'email'),H('div',{className:'two'},[F('WhatsApp (contoh: 628123456789)',s,'whatsapp'),F('Instagram (tanpa @)',s,'instagram')])]))},
+exp(){const m=$('mn');m.append(Object.assign(H('button',{className:'p',textContent:'Tambah pengalaman',style:'margin-bottom:16px'}),{onclick:()=>{C.experience.unshift({role:'',org:'',period:'',desc:''});d();show()}}));
+if(!C.experience.length)m.append(H('p',{textContent:'Belum ada riwayat pekerjaan.'}));
+C.experience.forEach((x,i)=>m.append(H('div',{className:'box'},[H('div',{className:'two'},[F('Posisi',x,'role'),F('Perusahaan / klien',x,'org')]),F('Periode (contoh: 2019 - sekarang)',x,'period'),F('Deskripsi',x,'desc',1),ctl(C.experience,i)])))}};
+function show(){const y=scrollY;$('mn').textContent='';V[tab]();document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));scrollTo(0,y)}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show()});
+$('sv').onclick=async()=>{st('Menyimpan...');$('sv').disabled=true;try{C=await api('PUT','/api/admin/content',C);dirty=false;st('Tersimpan');show()}catch(e){$('sv').disabled=false;st('Gagal menyimpan: '+e.message)}};
+$('lo').onclick=async()=>{await api('POST','/api/logout').catch(()=>{});location.reload()};
+$('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';try{await api('POST','/api/login',{password:$('pw').value});start()}catch(x){$('le').textContent=x.message}};
+async function start(){try{C=await api('GET','/api/admin/content')}catch{return}$('lg').hidden=true;$('app').hidden=false;st('');show()}
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+start().catch(()=>{});fetch('/api/admin/content').then(r=>{if(r.status===401)gate()});
+</script></body></html>

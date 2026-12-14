@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portofolio Fotografer</title><meta name="description" content="Portofolio fotografer: album, tentang, dan riwayat pekerjaan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEDEF;--fg:#15171B;--mut:#5f6570;--card:#DDE0E5;--acc:#3A4BFF;--line:#15171B26}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1114;--fg:#ECEDEF;--mut:#9aa0ab;--card:#1a1d22;--acc:#8a96ff;--line:#ffffff24}}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}nav b{font-size:20px;letter-spacing:-.02em}nav div{display:flex;gap:26px;font-size:15px}
+h1{font-size:clamp(46px,10vw,132px);line-height:.95;letter-spacing:-.045em;font-weight:800;margin:56px 0 28px}
+h2{font-size:clamp(32px,5.5vw,64px);line-height:1;letter-spacing:-.035em;font-weight:800;margin-bottom:36px}
+.sub{color:var(--mut);max-width:520px;font-size:20px}.meta{color:var(--mut);font-size:15px}
+section{padding:84px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:12px 22px;border-radius:99px;font-weight:600;font-size:15px}.btn:hover{background:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ph{position:relative;overflow:hidden;border-radius:6px;background:var(--card);aspect-ratio:4/5;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.grid .ph:hover img{transform:scale(1.04)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;color:#fff;background:linear-gradient(transparent,#000a);font-weight:600}.cap small{display:block;font-weight:400;opacity:.8}
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}.about p{color:var(--mut);margin-bottom:16px;max-width:60ch;white-space:pre-line}
+.tl{border-left:2px solid var(--line);margin-left:6px}.tl>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:0 0 36px 28px;position:relative}
+.tl>div::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl .p{color:var(--mut);font-size:15px;padding-top:3px}.tl h3{font-size:22px;letter-spacing:-.02em}.tl p{color:var(--mut);margin-top:6px;max-width:60ch}
+.ct{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.big{font-size:clamp(28px,6vw,72px);letter-spacing:-.04em;font-weight:800;word-break:break-all}
+.gal{columns:3;column-gap:14px}.gal .ph{aspect-ratio:auto;margin-bottom:14px;break-inside:avoid;cursor:zoom-in}.gal .ph img{height:auto}
+#lb{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:9;padding:20px}#lb.on{display:flex}
+#lb img{max-width:100%;max-height:88vh;border-radius:4px}#lb button{position:absolute;background:#fff;border:0;border-radius:99px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+footer{padding:32px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:800px){nav div{display:none}.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:28px}.tl>div{grid-template-columns:1fr;gap:4px}.gal{columns:2}section{padding:56px 0}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div id="home" class="w"><nav><b id="nm"></b><div><a href="#album">Album</a><a href="#tentang">Tentang</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a></div></nav>
+<header><h1 id="h1"></h1><p class="sub" id="hs"></p><p class="meta" id="mt" style="margin-top:18px"></p></header>
+<section id="album"><h2>Album</h2><div class="grid" id="gr"></div></section>
+<section id="tentang"><div class="about"><div class="ph" id="ap" hidden></div><div><h2 id="at"></h2><p id="ab"></p></div></div></section>
+<section id="pengalaman"><h2>Riwayat pekerjaan</h2><div class="tl" id="tl"></div></section>
+<section id="kontak"><h2>Ayo ngobrol</h2><a class="big" id="em" hidden></a><div class="ct" id="ct"></div></section>
+<footer id="ft"></footer></div>
+<div id="av" class="w" hidden><nav><b id="nm2"></b><a href="#album">Semua album</a></nav><h1 id="avt" style="font-size:clamp(40px,8vw,96px);margin:32px 0 16px"></h1><p class="sub" id="avd" style="margin-bottom:36px"></p><div class="gal" id="gal"></div><p style="padding:40px 0"><a class="btn" href="#album">Kembali ke album</a></p></div>
+<div id="lb"><img id="li" alt=""><button id="lp" style="left:16px">Sebelumnya</button><button id="ln" style="right:16px">Berikutnya</button><button id="lx" style="top:16px;right:16px">Tutup</button></div>
+<script>
+const $=i=>document.getElementById(i),H=(t,p,k)=>{const e=document.createElement(t);Object.assign(e,p||{});(k||[]).forEach(c=>e.append(c));return e};
+const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%360,ph=(t,i=0)=>`linear-gradient(${150+i*40}deg,hsl(${hue(t)} 45% 38%),hsl(${(hue(t)+60)%360} 50% 22%))`,U=(f,w)=>'/img/'+f+'?w='+(w||800);
+let C,cur,li=0;
+fetch('/api/site').then(r=>r.json()).then(c=>{C=c;draw();route()});
+function draw(){const s=C.site;document.title=s.name+' - '+s.role;$('nm').textContent=$('nm2').textContent=s.name;
+const h=$('h1');h.textContent='';s.heroTitle.split('\n').forEach((l,i)=>{if(i)h.append(H('br'));h.append(l)});
+$('hs').textContent=s.heroSub;$('mt').textContent=[s.role,s.city].filter(Boolean).join(', ');
+const g=$('gr');g.textContent='';C.albums.forEach(a=>{const c=H('a',{className:'ph',href:'#album-'+a.id},[a.cover?H('img',{src:U(a.cover),alt:a.title,loading:'lazy'}):H('div')]);
+if(!a.cover){c.firstChild.style.cssText='position:absolute;inset:0;background:'+ph(a.title)}
+c.append(H('div',{className:'cap'},[a.title,H('small',{textContent:a.category+(a.count?', '+a.count+' foto':'')})]));g.append(c)});
+if(!C.albums.length)g.append(H('p',{className:'meta',textContent:'Album belum ditambahkan.'}));
+$('at').textContent=s.aboutTitle;$('ab').textContent=s.aboutBody;
+if(s.aboutPhoto){$('ap').hidden=false;$('ap').append(H('img',{src:U(s.aboutPhoto,1200),alt:s.name}))}else $('tentang').querySelector('.about').style.gridTemplateColumns='1fr';
+const t=$('tl');t.textContent='';C.experience.forEach(x=>t.append(H('div',{},[H('div',{className:'p',textContent:x.period}),H('div',{},[H('h3',{textContent:x.role+(x.org?' - '+x.org:'')}),H('p',{textContent:x.desc})])])));
+const ct=$('ct');ct.textContent='';const em=$('em');
+if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email)){em.hidden=false;em.textContent=s.email;em.href='mailto:'+s.email}
+const wa=s.whatsapp.replace(/\D/g,''),ig=s.instagram.replace(/[^\w.]/g,'');
+if(wa)ct.append(H('a',{className:'btn',href:'https://wa.me/'+wa,textContent:'WhatsApp'}));
+if(ig)ct.append(H('a',{className:'btn',href:'https://instagram.com/'+ig,textContent:'Instagram'}));
+$('ft').textContent='© '+new Date().getFullYear()+' '+s.name}
+async function route(){if(!C)return;const h=location.hash.slice(1),a=C.albums.find(x=>'album-'+x.id===h);$('home').hidden=!!a;$('av').hidden=!a;lb(0);
+if(!a){document.title=C.site.name+' - '+C.site.role;const e=h&&document.getElementById(h);if(e)e.scrollIntoView();return}
+$('avt').textContent=a.title;$('avd').textContent=a.desc;document.title=a.title+' - '+C.site.name;scrollTo(0,0);cur=null;const g=$('gal');g.textContent='';
+let r;try{r=await(await fetch('/api/album/'+a.id)).json()}catch{r={photos:[],error:'drive'}}
+if(location.hash.slice(1)!=='album-'+a.id)return;cur={photos:r.photos};
+if(r.photos.length)r.photos.forEach((p,i)=>{const im=H('img',{src:U(p.id,800),alt:a.title+' '+(i+1),loading:'lazy'});if(p.w&&p.h){im.width=p.w;im.height=p.h}const d=H('div',{className:'ph'},[im]);d.onclick=()=>lb(1,i);g.append(d)});
+else g.append(H('p',{className:'meta',textContent:r.error==='drive'?'Foto belum bisa dimuat. Coba lagi beberapa saat lagi.':'Foto untuk album ini belum ditambahkan.'}))}
+function lb(on,i){$('lb').classList.toggle('on',!!on);if(!on||!cur||!cur.photos.length)return;const n=cur.photos.length;li=(i+n)%n;$('li').src=U(cur.photos[li].id,1600)}
+$('lp').onclick=()=>lb(1,li-1);$('ln').onclick=()=>lb(1,li+1);$('lx').onclick=()=>lb(0);
+document.onkeydown=e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')lb(0);if(e.key==='ArrowLeft')lb(1,li-1);if(e.key==='ArrowRight')lb(1,li+1)};
+addEventListener('hashchange',route);
+</script></body></html>
