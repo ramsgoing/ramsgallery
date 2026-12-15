@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#11110f">
+<title>Dashboard Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#11110f;--panel:#1b1b18;--paper:#eae8df;--mut:#b3b2a8;--line:#3a3a33;--acc:#ff5938;--lime:#d5f36a;--red:#ff8a78;--font:"Space Grotesk",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--paper);font:16px/1.55 var(--font)}
+button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.mono{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+input,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:var(--bg);margin-top:7px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 3px #d5f36a26}textarea{resize:vertical;line-height:1.5}
+label{display:block;font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+label input,label textarea{font:400 16px var(--font);letter-spacing:0;text-transform:none;color:var(--paper)}
+button{border:1px solid var(--line);background:none;padding:9px 18px;border-radius:99px;cursor:pointer;font-weight:500;font-size:14px;transition:background .15s,border-color .15s,color .15s}
+button:hover:not(:disabled){border-color:var(--paper)}button:disabled{opacity:.4;cursor:default}
+button.p{background:var(--lime);border-color:var(--lime);color:#111;font-weight:600}button.p:hover:not(:disabled){background:#fff;border-color:#fff}
+button.g{border-color:transparent;color:var(--mut);padding:7px 12px}button.g:hover:not(:disabled){color:var(--paper);border-color:transparent;background:var(--line)}
+button.d{color:var(--red)}button.d.arm{background:var(--red);color:#111;border-color:var(--red)}
+.top{position:sticky;top:0;z-index:5;background:#11110fe8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:920px;margin:0 auto;padding:0 24px;height:68px;display:flex;gap:12px;align-items:center}
+.bar b{font-size:21px;font-weight:700;letter-spacing:-.04em;margin-right:auto}.bar b i{color:var(--acc);font-style:normal}.bar a{color:var(--mut);font-weight:500;font-size:14px}.bar a:hover{color:var(--lime)}
+#st{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px;white-space:nowrap}#st:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);display:none}
+#st.dirty{color:var(--paper)}#st.dirty:before{display:block;background:#ffb020}#st.ok:before{display:block;box-shadow:0 0 10px var(--lime)}
+.tabs{max-width:920px;margin:0 auto;padding:0 24px;display:flex;gap:6px;overflow-x:auto}
+.tabs button{border:0;border-radius:0;color:var(--mut);padding:12px 4px;margin-right:22px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button:hover:not(:disabled){border-color:transparent;color:var(--paper)}.tabs button.on{color:var(--paper);border-bottom-color:var(--lime)}
+main{max-width:920px;margin:0 auto;padding:40px 24px 120px}
+.ttl{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.ttl h1{font-size:clamp(40px,7vw,68px);line-height:.95;letter-spacing:-.06em;font-weight:500;margin-top:10px}.ttl h1 b{color:var(--acc);font-weight:500}.ttl p{color:var(--mut);margin-top:12px;max-width:52ch}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:18px;overflow:hidden}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 14px 14px 18px;border-bottom:1px solid var(--line)}
+.bi{display:flex;align-items:center;gap:14px;min-width:0}.bn{font:500 12px var(--mono);color:var(--acc)}
+.th{width:48px;height:48px;border-radius:3px;object-fit:cover;background:var(--bg);flex-shrink:0}
+.bh h3{font-size:17px;font-weight:500;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bh h3 small{display:block;font-size:13px;color:var(--mut);font-weight:400;letter-spacing:0}
+.acts{display:flex;gap:2px;flex-shrink:0}.bd{padding:20px 18px 6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chk{display:flex;align-items:center;gap:14px;margin:-4px 0 18px;flex-wrap:wrap;font-size:14px}.chk .r{color:var(--mut)}.chk .r.ok{color:var(--lime)}.chk .r.bad{color:var(--red)}
+.empty{border:1px dashed var(--line);border-radius:6px;padding:48px 20px;text-align:center;color:var(--mut)}
+#lg{max-width:420px;margin:12vh auto 0;padding:0 24px}#lg h1{font-size:clamp(44px,12vw,64px);line-height:.92;letter-spacing:-.06em;font-weight:500;margin:12px 0}#lg h1 b{color:var(--acc);font-weight:500}#lg p.s{color:var(--mut);margin-bottom:28px}
+#lg .box{padding:24px 22px 20px}.err{color:var(--red);font-size:14px;min-height:22px;margin-top:12px}
+@media(max-width:620px){.two{grid-template-columns:1fr;gap:0}.ttl{flex-direction:column;align-items:stretch}.bar a{display:none}.bar{padding:0 16px}main{padding:28px 16px 120px}.tabs{padding:0 16px}.acts button{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="lg" hidden><span class="mono">Area admin</span><h1>Masuk<b>.</b></h1><p class="s">Kelola album, profil, dan riwayat pekerjaan.</p><div class="box"><form id="lf"><label>Password<input type="password" id="pw" autocomplete="current-password" autofocus></label><button class="p" style="width:100%;padding:13px">Masuk</button><p class="err" id="le" role="alert"></p></form></div></div>
+<div id="app" hidden>
+<div class="top"><div class="bar"><b>Dashboard<i>.</i></b><span id="st"></span><a href="/" target="_blank" rel="noopener">Lihat situs</a><button class="p" id="sv" disabled>Simpan</button><button class="g" id="lo">Keluar</button></div>
+<div class="tabs"><button data-t="album">Album</button><button data-t="profil">Profil &amp; Tentang</button><button data-t="exp">Pengalaman</button></div></div>
+<main id="mn"></main></div>
+<script>
+const $=i=>document.getElementById(i),H=(t,p,k)=>{const e=document.createElement(t);Object.assign(e,p||{});(k||[]).forEach(c=>e.append(c));return e};
+let C,tab='album',dirty=false,covers={};
+async function api(m,u,b){const f=b instanceof FormData;const r=await fetch(u,{method:m,headers:b&&!f?{'Content-Type':'application/json'}:{},body:b?(f?b:JSON.stringify(b)):undefined});
+if(r.status===401&&u!=='/api/login'){gate();throw new Error('Sesi habis, silakan masuk lagi')}
+const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error '+r.status);return j}
+const st=(t,c)=>{const e=$('st');e.textContent=t||'';e.className=c||''};
+function d(){dirty=true;$('sv').disabled=false;st('Belum disimpan','dirty')}
+function gate(){$('app').hidden=true;$('lg').hidden=false;$('pw').focus()}
+function F(label,o,k,area){const i=H(area?'textarea':'input',{value:o[k]||'',rows:4});i.oninput=()=>{o[k]=i.value;d()};return H('label',{},[label,i])}
+function X(t,fn,cls){const b=H('button',{textContent:t,className:cls||''});b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='Yakin hapus?';b.classList.add('arm');setTimeout(()=>{delete b.dataset.s;b.textContent=t;b.classList.remove('arm')},3000);return}fn()};return b}
+function mv(arr,i,j){if(j<0||j>=arr.length)return;arr.splice(j,0,arr.splice(i,1)[0]);d();show()}
+function ctl(arr,i){return H('div',{className:'acts'},[H('button',{textContent:'Naik',className:'g',disabled:i===0,onclick:()=>mv(arr,i,i-1)}),H('button',{textContent:'Turun',className:'g',disabled:i===arr.length-1,onclick:()=>mv(arr,i,i+1)}),X('Hapus',()=>{arr.splice(i,1);d();show()},'d g')])}
+function box(n,title,sub,acts,kids,thumb){return H('div',{className:'box'},[H('div',{className:'bh'},[H('div',{className:'bi'},[n?H('span',{className:'bn',textContent:n}):'',thumb||'',H('h3',{},[title,sub?H('small',{textContent:sub}):''])]),acts||'']),H('div',{className:'bd'},kids)])}
+function head(l,t,p,btn){return H('div',{className:'ttl'},[H('div',{},[H('span',{className:'mono',textContent:l}),H('h1',{},[t,H('b',{textContent:'.'})]),H('p',{textContent:p})]),btn||''])}
+const nn=i=>String(i+1).padStart(2,'0');
+async function chk(a,o){o.className='r';o.textContent='Memeriksa folder...';try{const r=await api('GET','/api/admin/drive-check?folder='+encodeURIComponent(a.folder||''));o.className='r ok';o.textContent=r.count+' foto ditemukan di folder ini.'}catch(e){o.className='r bad';o.textContent=e.message}}
+const V={
+album(){const m=$('mn');m.append(head('01 / Karya','Album','Satu album = satu folder Google Drive. Urutan di sini sama dengan urutan di situs.',
+Object.assign(H('button',{className:'p',textContent:'Tambah album'}),{onclick:()=>{C.albums.unshift({id:'a'+Math.random().toString(36).slice(2,8),title:'Album baru',category:'',desc:'',folder:''});d();show()}})));
+if(!C.albums.length)m.append(H('div',{className:'empty',textContent:'Belum ada album. Klik "Tambah album" untuk mulai.'}));
+C.albums.forEach((a,i)=>{const o=H('span',{className:'r'}),b=H('button',{textContent:'Tes folder'});b.onclick=()=>chk(a,o);
+const th=covers[a.id]?H('img',{className:'th',src:'/img/'+covers[a.id]+'?w=160',alt:'',loading:'lazy'}):H('span',{className:'th'});
+m.append(box(nn(i),a.title||'Tanpa judul',a.category,ctl(C.albums,i),[H('div',{className:'two'},[F('Judul',a,'title'),F('Kategori',a,'category')]),F('Deskripsi',a,'desc',1),F('Link folder Google Drive (tempel link atau ID folder)',a,'folder'),H('div',{className:'chk'},[b,o])],th))})},
+profil(){const s=C.site,m=$('mn');m.append(head('02 / Identitas','Profil & Tentang','Teks yang tampil di beranda, bagian tentang, dan kontak.'),
+box('',  'Beranda',0,0,[H('div',{className:'two'},[F('Nama',s,'name'),F('Profesi',s,'role')]),F('Kota',s,'city'),F('Judul besar (Enter untuk baris baru; baris terakhir tampil sebagai outline)',s,'heroTitle',1),F('Kalimat pembuka',s,'heroSub',1)]),
+box('','Tentang saya',0,0,[F('Judul (Enter untuk baris baru)',s,'aboutTitle',1),F('Cerita tentang kamu',s,'aboutBody',1),F('Link foto profil dari Google Drive (kosongkan jika tidak ada)',s,'aboutPhoto')]),
+box('','Kontak',0,0,[F('Email',s,'email'),H('div',{className:'two'},[F('WhatsApp (contoh: 628123456789)',s,'whatsapp'),F('Instagram (tanpa @)',s,'instagram')])]))},
+exp(){const m=$('mn');m.append(head('03 / Perjalanan','Pengalaman','Riwayat pekerjaan, ditampilkan dari atas ke bawah.',
+Object.assign(H('button',{className:'p',textContent:'Tambah pengalaman'}),{onclick:()=>{C.experience.unshift({role:'',org:'',period:'',desc:''});d();show()}})));
+if(!C.experience.length)m.append(H('div',{className:'empty',textContent:'Belum ada riwayat pekerjaan.'}));
+C.experience.forEach((x,i)=>m.append(box(nn(i),x.role||'Tanpa posisi',x.period,ctl(C.experience,i),[H('div',{className:'two'},[F('Posisi',x,'role'),F('Perusahaan / klien',x,'org')]),F('Periode (contoh: 2019 - sekarang)',x,'period'),F('Deskripsi',x,'desc',1)])))}};
+function show(){const y=scrollY;$('mn').textContent='';V[tab]();document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));scrollTo(0,y)}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show()});
+async function save(){if($('sv').disabled)return;st('Menyimpan...');$('sv').disabled=true;try{C=await api('PUT','/api/admin/content',C);dirty=false;st('Tersimpan','ok');loadCovers();show()}catch(e){$('sv').disabled=false;st('Gagal menyimpan: '+e.message,'dirty')}}
+$('sv').onclick=save;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'&&!$('app').hidden){e.preventDefault();save()}});
+$('lo').onclick=async()=>{await api('POST','/api/logout').catch(()=>{});location.reload()};
+$('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='';try{await api('POST','/api/login',{password:$('pw').value});start()}catch(x){$('le').textContent=x.message}};
+async function loadCovers(){try{const s=await(await fetch('/api/site')).json();covers={};s.albums.forEach(a=>{if(a.cover)covers[a.id]=a.cover});if(!dirty&&!$('app').hidden)show()}catch{}}
+async function start(){try{C=await api('GET','/api/admin/content')}catch{return}$('lg').hidden=true;$('app').hidden=false;st('');show();loadCovers()}
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+start().catch(()=>{});fetch('/api/admin/content').then(r=>{if(r.status===401)gate()});
+</script></body></html>
